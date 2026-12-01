@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "description": "Repeated reset clicks could inflate the round count. A boolean flag solved that."
+  },
+  {
+    "id": 2,
+    "description": "The game tracks whether you've made a move before allowing a reset."
+  },
+  {
+    "id": 3,
+    "description": "Resetting the scores also requires resetting the game's active state."
+  },
+  {
+    "id": 4,
+    "description": "Instead of ignoring invalid resets, I made the button communicate the problem."
+  },
+  {
+    "id": 5,
+    "description": "Thanks to localStorage, your highest score survives a page refresh."
+  },
+  {
+    "id": 6,
+    "description": "Your highest score is evaluated only when you complete a round."
+  },
+  {
+    "id": 7,
+    "description": "Math.random() and Math.floor() work together to generate the computer's move."
+  },
+  {
+    "id": 8,
+    "description": "Checking for a draw first made the remaining winner logic simpler."
+  },
+  {
+    "id": 9,
+    "description": "Once a draw is ruled out, every move has exactly one losing possibility."
+  },
+  {
+    "id": 10,
+    "description": "A single boolean, userWin, determines who gets the next point."
+  },
+  {
+    "id": 11,
+    "description": "Using forEach() saved me from writing three separate click listeners."
+  },
+  {
+    "id": 12,
+    "description": "Each button's ID doubles as its move identifier in the game logic."
+  },
+  {
+    "id": 13,
+    "description": "Separate functions handle move selection, result calculation and visual updates."
+  },
+  {
+    "id": 14,
+    "description": "A round can contain multiple moves. You decide when it ends."
+  },
+  {
+    "id": 15,
+    "description": "Number() converts the stored highest score from a string into a number."
+  },
+  {
+    "id": 16,
+    "description": "No saved highest score? The logical OR operator provides a fallback."
+  },
+  {
+    "id": 17,
+    "description": "The reset button displays your last score before the next round begins."
+  },
+  {
+    "id": 18,
+    "description": "DOM manipulation keeps the scoreboard updated without reloading the page."
+  },
+  {
+    "id": 19,
+    "description": "Current scores are temporary. Only the highest score persists across refreshes."
+  },
+  {
+    "id": 20,
+    "description": "The highest score must be evaluated before resetting the player's score."
+  }
+]
