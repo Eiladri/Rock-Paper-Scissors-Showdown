@@ -18,7 +18,6 @@
         rel="stylesheet">
 
     <link rel="icon" href="assets/logo.png">
-
 </head>
 
 <body>
@@ -29,18 +28,34 @@
         <header class="headerSection">
 
             <div class="titleSection">
+
+                <img class="brandLogo"
+                     src="assets/logo.png"
+                     alt="Game Logo">
+
                 <h1>
                     <span class="title1">ROCK</span>
                     <span class="title2">PAPER</span>
                     <span class="title3">SCISSORS</span>
                 </h1>
+
+                <a class="githubCta"
+                   href="https://github.com/Eiladri/Rock-Paper-Scissors-Showdown">
+
+                    <img class="githubIcon"
+                         src="assets/github-CTA.png"
+                         alt="">
+
+                    <span>view on github</span>
+
+                </a>
+
             </div>
 
             <p class="subtitle">SHOWDOWN</p>
             <p class="tagline">How far can you score?</p>
 
         </header>
-
 
         <!-- MAIN GAME SECTION -->
         <main>
@@ -53,14 +68,17 @@
                     <p class="cardLabel">PLAYER</p>
 
                     <div class="card-icon" id="playerCardIcon">
-                        <span class="cardPlaceholder" id="playerPlaceholder">?</span>
-                        <span class="choiceEmoji" id="playerChoiceEmoji" hidden></span>
+                        <span class="cardPlaceholder"
+                              id="playerPlaceholder">?</span>
+
+                        <span class="choiceEmoji"
+                              id="playerChoiceEmoji"
+                              hidden></span>
                     </div>
 
                     <p class="cardName">YOU</p>
 
                 </div>
-
 
                 <!-- VS SECTION -->
                 <div class="vs">
@@ -69,12 +87,14 @@
                         <span>VS</span>
                     </div>
 
-                    <button type="button" class="playButton" id="gameToggleButton" aria-pressed="false">
+                    <button type="button"
+                            class="playButton"
+                            id="gameToggleButton"
+                            aria-pressed="false">
                         RESET!
                     </button>
 
                 </div>
-
 
                 <!-- OPPONENT CARD -->
                 <div class="player2 playerCard">
@@ -82,8 +102,12 @@
                     <p class="cardLabel">OPPONENT</p>
 
                     <div class="card-icon" id="cpuCardIcon">
-                        <span class="cardPlaceholder" id="cpuPlaceholder">?</span>
-                        <span class="choiceEmoji" id="cpuChoiceEmoji" hidden></span>
+                        <span class="cardPlaceholder"
+                              id="cpuPlaceholder">?</span>
+
+                        <span class="choiceEmoji"
+                              id="cpuChoiceEmoji"
+                              hidden></span>
                     </div>
 
                     <p class="cardName">CPU</p>
@@ -92,36 +116,44 @@
 
             </section>
 
-
             <!-- MOVE SELECTION -->
             <section class="moveSection">
+
                 <h2 class="sectionHeading">MAKE YOUR MOVE</h2>
 
                 <div class="moveOptions">
 
                     <!-- ROCK -->
-                    <button class="moveButton" id="rockButton" type="button" aria-label="Choose Rock">
+                    <button class="moveButton"
+                            id="rockButton"
+                            type="button"
+                            aria-label="Choose Rock">
 
                         <span class="moveIcon">✊</span>
                         <span class="moveLabel">ROCK</span>
 
                     </button>
 
-
                     <!-- PAPER -->
-                    <button class="moveButton" id="paperButton" type="button" aria-label="Choose Paper">
+                    <button class="moveButton"
+                            id="paperButton"
+                            type="button"
+                            aria-label="Choose Paper">
 
                         <span class="moveIcon">✋</span>
                         <span class="moveLabel">PAPER</span>
 
                     </button>
 
-
                     <!-- SCISSORS -->
-                    <button class="moveButton" id="scissorsButton" type="button" aria-label="Choose Scissors">
+                    <button class="moveButton"
+                            id="scissorsButton"
+                            type="button"
+                            aria-label="Choose Scissors">
 
                         <span class="moveIcon">✌️</span>
-                        <span class="moveLabel" id="scissor">SCISSORS</span>
+                        <span class="moveLabel"
+                              id="scissor">SCISSORS</span>
 
                     </button>
 
@@ -131,9 +163,7 @@
 
         </main>
 
-
         <!-- FOOTER / SCOREBOARD -->
-
         <footer class="gameFooter">
 
             <div class="scoreBoard">
@@ -150,37 +180,41 @@
             <div class="sessionStats">
 
                 <div class="statCard roundNo">
+
                     <span class="statIcon">📅</span>
 
                     <div class="statInfo">
                         <span class="statLabel">ROUNDS PLAYED</span>
-                        <span class="statValue" id="roundNoValue">0</span>
+                        <span class="statValue"
+                              id="roundNoValue">0</span>
                     </div>
+
                 </div>
 
                 <div class="statCard highestScore">
+
                     <span class="statIcon">🏆</span>
 
                     <div class="statInfo">
                         <span class="statLabel">HIGHEST SCORE</span>
-                        <span class="statValue" id="highestScoreValue">0</span>
+                        <span class="statValue"
+                              id="highestScoreValue">0</span>
                     </div>
+
                 </div>
 
             </div>
 
         </footer>
 
-
-
     </div>
 
-    <div id="insightNotification">
-
-    </div>
+    <!-- DEVELOPER INSIGHT NOTIFICATION -->
+    <div id="insightNotification"></div>
 
     <script src="script.js"></script>
     <script src="insights.js"></script>
+
 </body>
 
 </html>
