@@ -30,7 +30,7 @@ function showInsight(insights){
 
   setTimeout(()=>{
     notification.classList.remove("show");
-  },7500);
+  },5000);
 }
 
 async function initInsights() {
@@ -43,7 +43,7 @@ async function initInsights() {
 
   setInterval(()=>{
     showInsight(insights);
-  },8000);
+  },5500);
 }
 
 
