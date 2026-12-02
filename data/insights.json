@@ -1,82 +1,143 @@
+
 [
   {
     "id": 1,
-    "description": "Repeated reset clicks could inflate the round count. A boolean flag solved that."
+    "description": "Ever wondered how the CPU chooses its move? JavaScript randomly selects one of three possible choices."
   },
   {
     "id": 2,
-    "description": "The game tracks whether you've made a move before allowing a reset."
+    "description": "The CPU doesn't predict your next move. Every selection is independently randomized."
   },
   {
     "id": 3,
-    "description": "Resetting the scores also requires resetting the game's active state."
+    "description": "Rock, Paper and Scissors are stored in an array, allowing the CPU to select a move using a randomly generated index."
   },
   {
     "id": 4,
-    "description": "Instead of ignoring invalid resets, I made the button communicate the problem."
+    "description": "An early logical flaw allowed repeated reset clicks to inflate the round count. A boolean flag solved that."
   },
   {
     "id": 5,
-    "description": "Thanks to localStorage, your highest score survives a page refresh."
+    "description": "Try ending a round without making a move. The game recognizes that no round has actually been played."
   },
   {
     "id": 6,
-    "description": "Your highest score is evaluated only when you complete a round."
+    "description": "A single boolean variable helps determine whether the game is currently active."
   },
   {
     "id": 7,
-    "description": "Math.random() and Math.floor() work together to generate the computer's move."
+    "description": "Your highest score survives a page refresh because it is stored in your browser's localStorage."
   },
   {
     "id": 8,
-    "description": "Checking for a draw first made the remaining winner logic simpler."
+    "description": "Notice how your highest score is evaluated when a round ends rather than after every individual move."
   },
   {
     "id": 9,
-    "description": "Once a draw is ruled out, every move has exactly one losing possibility."
+    "description": "The order of execution matters. Your score must be evaluated before the round's scores are reset."
   },
   {
     "id": 10,
-    "description": "A single boolean, userWin, determines who gets the next point."
+    "description": "The scoreboard updates through DOM manipulation, without reloading the entire webpage."
   },
   {
     "id": 11,
-    "description": "Using forEach() saved me from writing three separate click listeners."
+    "description": "Every move button responds through a JavaScript event listener, connecting your interaction to the game logic."
   },
   {
     "id": 12,
-    "description": "Each button's ID doubles as its move identifier in the game logic."
+    "description": "A draw is a valid outcome, but neither participant receives a point. The game explicitly accounts for this condition."
   },
   {
     "id": 13,
-    "description": "Separate functions handle move selection, result calculation and visual updates."
+    "description": "The ternary operator helps express simple conditional decisions without unnecessarily expanding the code."
   },
   {
     "id": 14,
-    "description": "A round can contain multiple moves. You decide when it ends."
+    "description": "I separated reusable operations into functions to keep the game logic easier to understand and maintain."
   },
   {
     "id": 15,
-    "description": "Number() converts the stored highest score from a string into a number."
+    "description": "Array iteration helps apply common behavior to multiple move buttons without repeating the same code."
   },
   {
     "id": 16,
-    "description": "No saved highest score? The logical OR operator provides a fallback."
+    "description": "Browser storage returns strings. Type conversion ensures stored scores are treated as numbers when necessary."
   },
   {
     "id": 17,
-    "description": "The reset button displays your last score before the next round begins."
+    "description": "The game maintains separate scores for you and the CPU, keeping each participant's state independent."
   },
   {
     "id": 18,
-    "description": "DOM manipulation keeps the scoreboard updated without reloading the page."
+    "description": "The round counter tracks completed rounds rather than individual Rock, Paper or Scissors selections."
   },
   {
     "id": 19,
-    "description": "Current scores are temporary. Only the highest score persists across refreshes."
+    "description": "The Start and End Round controls represent two different states of the same game session."
   },
   {
     "id": 20,
-    "description": "The highest score must be evaluated before resetting the player's score."
+    "description": "One of my biggest challenges was not determining the winner, but handling what happens between rounds."
+  },
+  {
+    "id": 21,
+    "description": "You're reading this insight because JavaScript asynchronously fetched a separate JSON file containing these development notes."
+  },
+  {
+    "id": 22,
+    "description": "These insights live outside the main JavaScript file, allowing me to expand the collection without modifying the game logic."
+  },
+  {
+    "id": 23,
+    "description": "Before processing the insights file, JavaScript checks whether the HTTP request was successful."
+  },
+  {
+    "id": 24,
+    "description": "Much like the CPU's moves, the insight you're reading was selected randomly from an array."
+  },
+  {
+    "id": 25,
+    "description": "I use textContent to display these insights as plain text rather than interpreting them as HTML."
+  },
+  {
+    "id": 26,
+    "description": "JavaScript timers control when these insights appear and disappear, independently of your gameplay."
+  },
+  {
+    "id": 27,
+    "description": "The GitHub button is a native HTML link. No JavaScript click handler is needed for something the browser already supports."
+  },
+  {
+    "id": 28,
+    "description": "The GitHub link retains an accessible name even when its visible text is hidden on smaller screens."
+  },
+  {
+    "id": 29,
+    "description": "The game status uses aria-live so screen-reader users can receive updates as the game progresses."
+  },
+  {
+    "id": 30,
+    "description": "The GitHub link opens in a separate tab, allowing you to explore the source code without leaving your current game."
+  },
+  {
+    "id": 31,
+    "description": "Semantic HTML gives the game's controls meaning beyond their visual appearance, making the interface easier to navigate."
+  },
+  {
+    "id": 32,
+    "description": "The game uses the browser's native hidden attribute to control which move indicators are displayed."
+  },
+  {
+    "id": 33,
+    "description": "The game runs entirely in your browser. Its core gameplay requires neither a backend server nor a database."
+  },
+  {
+    "id": 34,
+    "description": "A simple game can reveal surprisingly complex programming problems. Managing its state consistently was one of them."
+  },
+  {
+    "id": 35,
+    "description": "Curious about how something works? The entire source code is available through the GitHub button. Feel free to explore it."
   }
 ]
