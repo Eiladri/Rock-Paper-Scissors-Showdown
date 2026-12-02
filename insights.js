@@ -30,7 +30,7 @@ function showInsight(insights){
 
   setTimeout(()=>{
     notification.classList.remove("show");
-  },3500);
+  },7500);
 }
 
 async function initInsights() {
