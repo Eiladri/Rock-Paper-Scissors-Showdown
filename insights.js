@@ -43,7 +43,7 @@ async function initInsights() {
 
   setInterval(()=>{
     showInsight(insights);
-  },5000);
+  },8000);
 }
 
 
