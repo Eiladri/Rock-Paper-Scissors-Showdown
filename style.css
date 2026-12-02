@@ -1058,9 +1058,9 @@ main {
 ========================================= */
 
 #insightNotification {
-    position: fixed;
+    position: absolute;
 
-    top: 60%;
+    top: 70%;
     left: calc(50% + min(46vw, 500px));
     right: auto;
     bottom: auto;
@@ -1590,5 +1590,67 @@ main {
     .playButton,
     .moveButton {
         transition: none;
+    }
+}
+
+
+/* =========================================
+   Fullscreen Control
+========================================= */
+
+.fullscreenButton {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 1100;
+
+    width: 46px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1A2F4C;
+    color: #F4F2E6;
+
+    border: 2px solid #4ED8D8;
+    border-radius: 10px;
+
+    box-shadow: 4px 5px 0 #101820;
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                background 0.2s ease;
+}
+
+.fullscreenButton svg {
+    width: 22px;
+    height: 22px;
+}
+
+.fullscreenButton:hover {
+    background: #4ED8D8;
+    color: #101820;
+    transform: translateY(-3px);
+}
+
+.fullscreenButton:active {
+    transform: translateY(2px);
+    box-shadow: 1px 2px 0 #101820;
+}
+
+.fullscreenButton:focus-visible {
+    outline: 3px solid #F6D25F;
+    outline-offset: 4px;
+}
+
+@media (max-width: 700px) {
+    .fullscreenButton {
+        top: 12px;
+        right: 12px;
+        bottom: auto;
+        width: 44px;
+        height: 44px;
     }
 }
