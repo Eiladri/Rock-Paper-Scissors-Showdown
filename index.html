@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -5,19 +6,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="description"
+          content="A comic-inspired Rock Paper Scissors game with round tracking, persistent high scores and developer insights.">
+
     <title>Rock Paper Scissors | Showdown</title>
 
     <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="assets/logo.png">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Bangers&family=Fredoka:wght@400;500;600;700&family=Sour+Gummy:wght@400;800&display=swap"
         rel="stylesheet">
-
-    <link rel="icon" href="assets/logo.png">
 </head>
 
 <body>
@@ -31,7 +36,7 @@
 
                 <img class="brandLogo"
                      src="assets/logo.png"
-                     alt="Game Logo">
+                     alt="Showdown Logo">
 
                 <h1>
                     <span class="title1">ROCK</span>
@@ -40,20 +45,26 @@
                 </h1>
 
                 <a class="githubCta"
-                   href="https://github.com/Eiladri/Rock-Paper-Scissors-Showdown">
+                   href="https://github.com/Eiladri/Rock-Paper-Scissors-Showdown"
+                   aria-label="View project on GitHub"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
                     <img class="githubIcon"
-                         src="assets/github-CTA.png"
+                         src="assets/githubHover.png"
                          alt="">
 
-                    <span>view on github</span>
+                    <span>View on GitHub</span>
 
                 </a>
 
             </div>
 
             <p class="subtitle">SHOWDOWN</p>
-            <p class="tagline">How far can you score?</p>
+
+            <p class="tagline">
+                How far can you score?
+            </p>
 
         </header>
 
@@ -68,12 +79,14 @@
                     <p class="cardLabel">PLAYER</p>
 
                     <div class="card-icon" id="playerCardIcon">
+
                         <span class="cardPlaceholder"
                               id="playerPlaceholder">?</span>
 
                         <span class="choiceEmoji"
                               id="playerChoiceEmoji"
                               hidden></span>
+
                     </div>
 
                     <p class="cardName">YOU</p>
@@ -102,12 +115,14 @@
                     <p class="cardLabel">OPPONENT</p>
 
                     <div class="card-icon" id="cpuCardIcon">
+
                         <span class="cardPlaceholder"
                               id="cpuPlaceholder">?</span>
 
                         <span class="choiceEmoji"
                               id="cpuChoiceEmoji"
                               hidden></span>
+
                     </div>
 
                     <p class="cardName">CPU</p>
@@ -119,7 +134,9 @@
             <!-- MOVE SELECTION -->
             <section class="moveSection">
 
-                <h2 class="sectionHeading">MAKE YOUR MOVE</h2>
+                <h2 class="sectionHeading">
+                    MAKE YOUR MOVE
+                </h2>
 
                 <div class="moveOptions">
 
@@ -152,6 +169,7 @@
                             aria-label="Choose Scissors">
 
                         <span class="moveIcon">✌️</span>
+
                         <span class="moveLabel"
                               id="scissor">SCISSORS</span>
 
@@ -167,38 +185,54 @@
         <footer class="gameFooter">
 
             <div class="scoreBoard">
+
                 <span class="scoreLabel">SCORE</span>
                 <span class="playerScore">0</span>
                 <span class="scoreDivider">-</span>
                 <span class="cpuScore">0</span>
+
             </div>
 
-            <p class="gameMessage">
+            <p class="gameMessage"
+               role="status"
+               aria-live="polite">
                 Choose your move to start!
             </p>
 
             <div class="sessionStats">
 
+                <!-- ROUNDS PLAYED -->
                 <div class="statCard roundNo">
 
                     <span class="statIcon">📅</span>
 
                     <div class="statInfo">
-                        <span class="statLabel">ROUNDS PLAYED</span>
+
+                        <span class="statLabel">
+                            ROUNDS PLAYED
+                        </span>
+
                         <span class="statValue"
                               id="roundNoValue">0</span>
+
                     </div>
 
                 </div>
 
+                <!-- HIGHEST SCORE -->
                 <div class="statCard highestScore">
 
                     <span class="statIcon">🏆</span>
 
                     <div class="statInfo">
-                        <span class="statLabel">HIGHEST SCORE</span>
+
+                        <span class="statLabel">
+                            HIGHEST SCORE
+                        </span>
+
                         <span class="statValue"
                               id="highestScoreValue">0</span>
+
                     </div>
 
                 </div>
@@ -212,6 +246,7 @@
     <!-- DEVELOPER INSIGHT NOTIFICATION -->
     <div id="insightNotification"></div>
 
+    <!-- APPLICATION SCRIPTS -->
     <script src="script.js"></script>
     <script src="insights.js"></script>
 
