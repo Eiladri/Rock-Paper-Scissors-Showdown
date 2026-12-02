@@ -6,6 +6,11 @@ A comic-inspired browser game built with HTML, CSS and vanilla JavaScript. What 
 
 **[Play the game](https://eiladri.github.io/Rock-Paper-Scissors-Showdown/)**
 
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=flat-square&logo=githubpages&logoColor=white)
+
 ## Features
 
 - Player-versus-computer gameplay with randomized computer moves.
