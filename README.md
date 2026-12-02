@@ -1,40 +1,75 @@
-
 # Rock Paper Scissors — Showdown
 
-## Overview
+*How far can you score?*
 
-Rock Paper Scissors — Showdown is a browser-based game built with HTML, CSS and vanilla JavaScript to practice JavaScript concepts. Players choose a move against the computer and track their scores across rounds.
+A comic-inspired browser game built with HTML, CSS and vanilla JavaScript. What started as an exercise in JavaScript fundamentals evolved into an interactive application exploring game state, browser storage, asynchronous programming and CSS-driven interactions.
 
-**[NEWLY ADDED]** The game now features dynamic comic-style notifications that provide insights into the JavaScript logic, implementation decisions and challenges encountered during its development.
-
-## Live Link
-
-https://eiladri.github.io/Rock-Paper-Scissors-Showdown/
+**[Play the game](https://eiladri.github.io/Rock-Paper-Scissors-Showdown/)**
 
 ## Features
 
-- Player-versus-computer gameplay with a randomly selected computer move.
-- Win, loss and draw detection, with separate player and computer scores.
-- Round counter increments only after a played round is reset; both player and computer scores are then cleared.
-- Highest completed-round player score saved in browser `localStorage`.
-- Responsive layout for different screen sizes.
-- **[NEWLY ADDED]** A collection of 20 developer insights based on the game's actual JavaScript implementation.
-- **[NEWLY ADDED]** Asynchronous retrieval of developer insights from a separate JSON dataset using the Fetch API.
-- **[NEWLY ADDED]** Randomized insight selection with automatic display and dismissal at regular intervals.
-- **[NEWLY ADDED]** Responsive comic-style speech bubbles with animated transitions, consistent with the game's existing visual identity.
+- Player-versus-computer gameplay with randomized computer moves.
+- Real-time score updates and win, loss and draw detection.
+- Round tracking with protection against repeated or empty resets.
+- Persistent highest completed-round score using `localStorage`.
+- Comic-inspired interface with responsive layouts and interactive controls.
+- **[NEWLY ADDED]** Under the Hood — animated developer insights based on the actual implementation.
+- **[NEWLY ADDED]** Project branding and an animated GitHub repository CTA integrated into the game header.
 
-## Technologies Used
+## How to Play
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Browser `localStorage`
-- **[NEWLY ADDED]** JSON
-- **[NEWLY ADDED]** Fetch API
+1. Choose Rock, Paper or Scissors. The computer randomly selects its move.
+2. Each winning move awards one point to the winner. Draws leave both scores unchanged.
+3. Continue playing as many moves as you like within a round.
+4. Select **Reset** to complete the round, record the score and clear the board.
+5. Make another move to begin a new round.
 
-## External Resources
+The highest score represents the highest player score from a completed round. It persists across page reloads, while the current scores and round count are session-specific.
 
-- Google Fonts
+## Implementation
+
+### Core Gameplay
+
+The game uses event listeners to capture player input, randomly selects the computer's move and evaluates the outcome through conditional logic. DOM updates reflect the selected moves, scores and game status.
+
+One interesting challenge was preventing the round counter from increasing when Reset was clicked repeatedly without playing. A boolean flag, `hasVisited`, tracks whether a move has been made. A valid reset updates the round counter, compares the player's score against the stored record, and clears the game state.
+
+### [NEWLY ADDED] Under the Hood — Developer Insights
+
+Rather than presenting generic programming tips, this feature shares 20 short insights drawn from the game's implementation, development decisions and logical challenges.
+
+**Workflow:**
+
+1. Fetch `data/insights.json` asynchronously during initialization.
+2. Validate the HTTP response and parse the JSON dataset.
+3. Randomly select an insight and render its description using `textContent`.
+4. Toggle a CSS class to display an animated comic-style speech bubble.
+5. Dismiss the notification after five seconds and repeat every 5.5 seconds.
+
+The dataset is fetched once and reused. If retrieval fails, the insight feature stops without intentionally interrupting gameplay. Notification logic is maintained separately in `insights.js`.
+
+**Concepts explored:** Fetch API, promises, `async/await`, JSON parsing, exception handling, timers, randomized selection and CSS class manipulation.
+
+### [NEWLY ADDED] Project Branding & GitHub CTA
+
+The application now includes its logo and a direct repository link alongside the main title, making the source code accessible from the live game.
+
+The CTA combines a GitHub icon, a text label and a visual separator. Its interaction is implemented through CSS rather than additional JavaScript.
+
+**Concepts explored:** Flexbox, pseudo-elements, CSS transforms and transitions, gradient text clipping, stacking contexts and hover-based asset switching. A directional background reveal and coordinated text transition preserve the existing comic-inspired design.
+
+## Technologies & Concepts
+
+| Technology | Application |
+| --- | --- |
+| HTML5 | Semantic structure, game controls and repository navigation |
+| CSS3 | Responsive layouts, comic styling, animations and interaction states |
+| Vanilla JavaScript | Event handling, DOM manipulation, conditional logic and state management |
+| Web Storage API | Highest-score persistence using `localStorage` |
+| Fetch API & JSON | Asynchronous retrieval of developer insights |
+| Google Fonts | Luckiest Guy, Bangers and Fredoka typography |
+| Git & GitHub | Version control, feature branches and pull requests |
+| GitHub Pages | Static website deployment |
 
 ## Project Structure
 
@@ -42,107 +77,46 @@ https://eiladri.github.io/Rock-Paper-Scissors-Showdown/
 Rock-Paper-Scissors-Showdown/
 ├── assets/
 │   ├── globalBg.png
-│   └── logo.png
-├── data/                  [NEWLY ADDED]
-│   └── insights.json      [NEWLY ADDED]
+│   ├── logo.png
+│   ├── github-CTA.png
+│   └── githubHover.png
+├── data/
+│   └── insights.json
 ├── index.html
 ├── style.css
 ├── script.js
-├── insights.js            [NEWLY ADDED]
+├── insights.js
 └── README.md
 ```
 
+The project separates page structure, presentation, gameplay logic and developer insight data. No frontend framework or backend server is required.
+
 ## Getting Started
 
-1. Download or clone the repository.
-2. Open the project folder in a code editor.
-3. Start a local HTTP server using an extension such as Live Server in Visual Studio Code.
-4. Open the application through the local server URL.
+Clone the repository:
 
-Keep the local assets in their expected relative paths under `assets/`.
+```bash
+git clone https://github.com/Eiladri/Rock-Paper-Scissors-Showdown.git
+cd Rock-Paper-Scissors-Showdown
+```
 
-**[NEWLY ADDED]** Keep the developer insights dataset in its expected relative path under `data/`.
+Open the project using VS Code Live Server or another local HTTP server. For example, if Python is installed:
 
-A local HTTP server is recommended because the developer insights feature uses the Fetch API to retrieve a JSON file. Opening `index.html` directly through the `file://` protocol may prevent the browser from fetching the dataset.
+```bash
+python -m http.server 8000
+```
 
-## How to Play
+Visit `http://localhost:8000` in your browser.
 
-1. Select Rock, Paper or Scissors.
-2. The computer randomly selects its move.
-3. View both moves, the result and the updated scores. A draw does not change either score.
-4. Click **Reset** after at least one move to complete the current round and clear both scores.
-5. Select another move to begin a new round.
+A local HTTP server is recommended because opening `index.html` directly through `file://` may prevent the Fetch API from loading the insights dataset.
 
-**[NEWLY ADDED]** While playing, look out for the **Under the Hood!** speech bubbles, which periodically display short explanations of the programming logic behind the game.
+## Development Workflow
 
-## [NEWLY ADDED] Under the Hood — Developer Insights
+Recent enhancements were developed in separate feature branches and integrated into `main` through pull requests:
 
-The Developer Insights feature was introduced to explore asynchronous JavaScript and external data handling while making the game's implementation more accessible to players.
-
-The feature presents short explanations of the actual programming concepts, logical decisions and challenges encountered during development.
-
-For example, repeatedly pressing the reset button without playing could incorrectly increase the round counter. This was addressed using a boolean flag, `hasVisited`, to track whether the player had made a move before allowing a round to be completed.
-
-Such implementation details are presented through comic-style speech bubbles within the game interface.
-
-### How It Works
-
-1. The application fetches the developer insights dataset from `data/insights.json` asynchronously.
-2. The JSON response is parsed into a JavaScript array.
-3. An insight is randomly selected from the available dataset.
-4. The selected description is inserted into the notification element.
-5. A CSS class is applied to display the notification with an animated transition.
-6. The notification is automatically dismissed after a predefined duration.
-7. The process repeats at regular intervals using the previously fetched dataset.
-
-### Design and Implementation
-
-- The notification logic is maintained separately from the core gameplay logic in `insights.js`.
-- The insight descriptions are stored in `insights.json`, allowing the dataset to be extended without modifying the notification logic.
-- The dataset is fetched once during initialization rather than making a new request for every notification.
-- CSS classes control the visibility and animation of the speech bubble.
-- The notification uses the game's existing colour palette, typography and comic-inspired design.
-- Responsive dimensions and positioning accommodate different screen sizes.
-- Failed data requests are handled without intentionally interrupting the core gameplay.
-
-## JavaScript Concepts Implemented
-
-The project uses the following JavaScript concepts:
-
-- **Variables and constants:** `let` and `const` to manage scores, round information, game state and DOM references.
-- **Functions and arrow functions:** Reusable functions to handle gameplay, generate computer moves, display choices and determine the winner.
-- **DOM manipulation:** Selecting HTML elements and updating their content, text and inline styles dynamically.
-- **Event handling:** Using `addEventListener()` to respond to clicks on the move selection and reset buttons.
-- **Conditional statements:** `if-else` and ternary operators to evaluate game outcomes and control round behaviour.
-- **Arrays and iteration:** An array to store possible computer moves and `forEach()` to attach event listeners to move buttons.
-- **Random number generation:** `Math.random()` and `Math.floor()` to generate the computer's move.
-- **Browser storage:** `localStorage` to save and retrieve the highest score across page reloads.
-- **Type conversion:** `Number()` to convert the stored highest score into a number before comparison.
-- **State management:** Boolean flags to track round activity and prevent invalid reset operations.
-
-### [NEWLY ADDED] Asynchronous JavaScript and Data Handling
-
-- **Fetch API:** Using `fetch()` to retrieve developer insights from an external JSON file.
-- **Promises:** Working with asynchronous operations and their eventual results.
-- **Async/await:** Using `async` functions and the `await` keyword to manage asynchronous requests.
-- **JSON parsing:** Using `response.json()` to convert the fetched JSON response into usable JavaScript data.
-- **HTTP response validation:** Checking `response.ok` to determine whether a request was successful.
-- **Exception handling:** Using `try-catch` and `throw new Error()` to handle failed requests.
-- **Fallback handling:** Returning an empty array when the insight dataset cannot be retrieved.
-- **Array-based random selection:** Using `Math.random()` and `Math.floor()` to select an insight from the fetched dataset.
-- **Asynchronous timers:** Using `setTimeout()` to dismiss notifications and `setInterval()` to display them periodically.
-- **Dynamic content updates:** Using `textContent` to insert the selected insight description into the notification element.
-- **CSS class manipulation:** Using `classList.add()` and `classList.remove()` to control notification visibility and trigger animations.
-- **Separation of concerns:** Maintaining gameplay logic, notification logic and insight data in separate files.
-
-## Round and Score Behaviour
-
-The round counter starts at zero on each page load. It increases when **Reset** is clicked after at least one move; a round can contain multiple moves. Resetting without playing does not increase the counter and displays a prompt to begin a round.
-
-After a valid reset, the button displays the player's score for the completed round. Clicking it again before another move displays the prompt instead.
-
-The highest score is the largest player score from a completed round, not a lifetime leaderboard. It is loaded from `localStorage` when the page opens and updated on a valid reset if the completed round's player score is higher. It persists across reloads in the same browser; the current scores and round count do not.
+- **Developer Insights:** asynchronous data handling and animated educational notifications.
+- **Project Showcase & GitHub CTA:** project identity, repository navigation and CSS-driven interactions.
 
 ## Author
 
-Eiladri
+**[Eiladri](https://github.com/Eiladri)**
